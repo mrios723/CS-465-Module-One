@@ -1,5 +1,9 @@
-// CS-465 Module Two
+
+// CS-465 Module Three
 // Travlr Getaways Traveler Controller
+
+// Import the trip data from JSON
+const trips = require('../data/trips.json');
 
 // Render the Travlr homepage
 const index = (req, res) => {
@@ -8,7 +12,16 @@ const index = (req, res) => {
     });
 };
 
-// Export the controller function
+// Render the Travel page with dynamic trip data
+const travel = (req, res) => {
+    res.render('travel', {
+        title: 'Travlr Getaways - Travel',
+        trips: trips
+    });
+};
+
+// Export both controller functions
 module.exports = {
-    index
+    index,
+    travel
 };
