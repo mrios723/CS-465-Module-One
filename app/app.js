@@ -7,6 +7,8 @@ var indexRouter = require('./routes/index');
 var usersRouter = require('./routes/users');
 // Import the Travlr MVC routes
 var travelerRouter = require('./app_server/routes/index');
+require('./app_api/db');
+const apiRouter = require('./app_api/routes/index');
 var app = express();
 
 // Configure Handlebars view engine
@@ -28,5 +30,8 @@ app.use('/', travelerRouter);
 
 // Keep existing Express users route
 app.use('/users', usersRouter);
+app.use('/api', apiRouter);
+// Initialize MongoDB connection
+require('./app_api/db');
 
 module.exports = app;
