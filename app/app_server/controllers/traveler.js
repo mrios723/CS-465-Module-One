@@ -1,9 +1,5 @@
 
-// CS-465 Module Three
-// Travlr Getaways Traveler Controller
-
-// Import the trip data from JSON
-const trips = require('../data/trips.json');
+const apiUrl = 'http://localhost:3000/api/trips';
 
 // Render the Travlr homepage
 const index = (req, res) => {
@@ -12,16 +8,31 @@ const index = (req, res) => {
     });
 };
 
-// Render the Travel page with dynamic trip data
-const travel = (req, res) => {
-    res.render('travel', {
-        title: 'Travlr Getaways - Travel',
-        trips: trips
-    });
+// Retrieve trips from the REST API
+const travel = async (req, res) => {
+    try {
+        const response = await fetch(apiUrl);
+
+        if (!response.ok) {
+            throw new Error(`API error: ${response.status}`);
+        }
+
+        const trips = await response.json();
+
+        res.render('travel', {
+            title: 'Travlr Getaways - Travel',
+            trips: trips
+        });
+
+    } catch (error) {
+        console.error(error);
+        res.status(500).send('Unable to retrieve trips');
+    }
 };
 
-// Export both controller functions
+// Export controller functions
 module.exports = {
     index,
     travel
 };
+
