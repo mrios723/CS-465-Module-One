@@ -29,4 +29,9 @@ export class TripData {
       `${this.apiUrl}/${trip.code}`, trip
     );
   }
+  deleteTrip(code: string): Observable<any> {
+    return this.http.delete(
+      `${this.apiUrl}/${code}`
+    );
+  }
 }

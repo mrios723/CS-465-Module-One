@@ -75,9 +75,32 @@ const tripsUpdateTrip = async (req, res) => {
     }
 };
 
+const tripsDeleteTrip = async (req, res) => {
+    try {
+        const trip = await Trip.findOneAndDelete({
+            code: req.params.tripCode
+        }).exec();
+
+        if (!trip) {
+            return res.status(404).json({
+                message: 'Trip not found'
+            });
+        }
+
+        res.status(200).json({
+            message: 'Trip deleted successfully'
+        });
+    } catch (err) {
+        res.status(500).json({
+            error: err.message
+        });
+    }
+};
+
 module.exports = {
     tripsList,
     tripsReadOne,
     tripsAddTrip,
-    tripsUpdateTrip
+    tripsUpdateTrip,
+    tripsDeleteTrip
 };

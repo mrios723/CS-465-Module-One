@@ -26,4 +26,7 @@ export class TripListing implements OnInit {
       }
     });
   }
+  onTripDeleted(code: string): void {
+    this.trips = this.trips.filter(trip => trip.code !== code);
+  }
 }

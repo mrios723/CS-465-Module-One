@@ -17,4 +17,10 @@
   <button [routerLink]="['/edit-trip', trip.code]">
     Edit Trip
   </button>
+  <button
+    type="button"
+    (click)="deleteTrip()"
+    style="background-color: #dc3545; margin-left: 10px;">
+    Delete Trip
+  </button>
 </div>
