@@ -1,0 +1,50 @@
+h2 {
+  text-align: center;
+  color: #003366;
+}
+
+form {
+  max-width: 600px;
+  margin: 20px auto;
+  padding: 25px;
+  background-color: #f4f4f4;
+  border-radius: 8px;
+}
+
+label {
+  display: block;
+  margin-top: 15px;
+  font-weight: bold;
+}
+
+input, textarea {
+  width: 100%;
+  padding: 10px;
+  margin-top: 5px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  box-sizing: border-box;
+}
+
+textarea {
+  min-height: 100px;
+}
+
+button {
+  background-color: #007bff;
+  color: white;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 5px;
+  margin: 20px 10px 0 0;
+  cursor: pointer;
+}
+
+button:disabled {
+  background-color: #999;
+  cursor: not-allowed;
+}
+
+p {
+  color: red;
+}

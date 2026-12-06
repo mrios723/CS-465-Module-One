@@ -1,3 +1,4 @@
+var cors = require('cors');
 var express = require('express');
 var path = require('path');
 var cookieParser = require('cookie-parser');
@@ -10,6 +11,9 @@ var travelerRouter = require('./app_server/routes/index');
 require('./app_api/db');
 const apiRouter = require('./app_api/routes/index');
 var app = express();
+app.use(cors({
+  origin: 'http://localhost:4200'
+}));
 
 // Configure Handlebars view engine
 app.set('views', path.join(__dirname, 'app_server', 'views'));

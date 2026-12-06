@@ -1,0 +1,20 @@
+<div class="trip-card">
+  <h3>{{ trip.name }}</h3>
+
+  <img
+    [src]="'http://localhost:3000/images/' + trip.image"
+    [alt]="trip.name"
+    width="250">
+
+  <p>Code: {{ trip.code }}</p>
+  <p>Length: {{ trip.length }}</p>
+  <p>Start: {{ trip.start | date:'mediumDate':'UTC' }}</p>
+  <p>Resort: {{ trip.resort }}</p>
+  <p>Price: {{ trip.perPerson }}</p>
+
+  <div [innerHTML]="trip.description"></div>
+
+  <button [routerLink]="['/edit-trip', trip.code]">
+    Edit Trip
+  </button>
+</div>
